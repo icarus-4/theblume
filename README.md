@@ -8,6 +8,11 @@ smooth scrolling) with a home page, a product page for Via (`/via/`), a
 services hub and 11 dedicated service pages. Every page is prerendered to static HTML at build time so search
 engines and AI crawlers can read it without running JavaScript.
 
+## Handoff
+
+Full project history, decisions, infrastructure and new-machine setup:
+[`docs/HANDOFF.md`](docs/HANDOFF.md). Rules for Claude: [`CLAUDE.md`](CLAUDE.md).
+
 ## Develop
 
 ```bash
