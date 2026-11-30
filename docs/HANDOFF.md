@@ -43,8 +43,14 @@ found after signing in (see §1).
 
 `git clone` + `scripts/setup.ps1` does the same thing. The manual steps are below.
 
-**On a Mac:** `setup.cmd` / `setup.ps1` are Windows-only. Paste the prompt in
-[`docs/NEW-MAC-SETUP.md`](NEW-MAC-SETUP.md) into Claude and it does the setup.
+**On a Mac:** `setup.cmd` / `setup.ps1` are Windows-only. Use
+**`scripts/setup.sh`** instead: it does the same steps with Homebrew, adds
+Homebrew, Node 24 and the claude-seo Python to `~/.zprofile`, and is safe to
+re-run. Install the Command Line Tools (`xcode-select --install`), clone the
+repo to `~/dev/theblume` (not Desktop/Documents, which iCloud may sync), then
+run `bash scripts/setup.sh` in Terminal. Or paste the prompt in
+[`docs/NEW-MAC-SETUP.md`](NEW-MAC-SETUP.md) into Claude and it does the setup
+step by step.
 
 **Manual way**
 
@@ -84,6 +90,10 @@ found after signing in (see §1).
      It installs ~33 skills + 20 subagents into `~/.claude`, a private Python
      venv and Chromium. Check with `~/.claude/skills/seo/scripts/claude-seo doctor`.
      Its `capture_screenshot.py` is what produced the Via screenshots.
+     On a Mac: `CLAUDE_SEO_PYTHON=/opt/homebrew/bin/python3.13 bash claude-seo/install.sh`,
+     and keep `export CLAUDE_SEO_PYTHON=/opt/homebrew/bin/python3.13` in
+     `~/.zprofile`: the skill's Python environment only works with the Python
+     version that built it (`scripts/setup.sh` does both). It takes about 1.2 GB.
 6. Open the folder in Claude and say: *"Read docs/HANDOFF.md and continue."*
 
 ---
@@ -322,6 +332,11 @@ answers for up to an hour after changes.
 **2026-11-30**
 18. Wrote this handoff and `CLAUDE.md` for the move to a new laptop. Found Via's
     domain no longer resolving (§0).
+
+**2026-12-01**
+19. Set the project up on a Mac (`~/dev/theblume`) and added `scripts/setup.sh`,
+    the macOS version of the setup script. Via was still down (same DNS problem
+    as in §0).
 
 ---
 

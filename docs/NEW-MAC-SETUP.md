@@ -1,4 +1,34 @@
-# Setting up on a Mac: prompt for Claude
+# Setting up on a Mac
+
+There are two ways. Both end with the same working setup.
+
+## Quick way: the setup script
+
+1. In Terminal, install Apple's Command Line Tools (they include git) and
+   confirm the pop-up. If they are already installed, it just says so.
+   ```bash
+   xcode-select --install
+   ```
+2. Get the code and run the script. Keep the project out of Desktop and
+   Documents: iCloud may sync them, and sync can corrupt `.git`.
+   ```bash
+   git clone https://github.com/icarus-4/theblume.git ~/dev/theblume
+   ```
+   ```bash
+   bash ~/dev/theblume/scripts/setup.sh
+   ```
+   It installs Homebrew if needed (Homebrew asks for your Mac password), then
+   git, Node 24, the GitHub CLI, Python 3.13 (for the claude-seo skill) and,
+   optionally, the AWS CLI. It
+   adds Homebrew and Node 24 to `~/.zprofile`, sets the git identity, runs
+   `npm ci` and a test build, and offers the GitHub sign-in, the claude-seo
+   skill and the AWS sign-in. It asks before each step and is safe to re-run.
+   `--yes` accepts every default; `--skip-seo-skill` leaves out the skill.
+3. Open a new Terminal window and restart the Claude app so they pick up the
+   changes. Then open `~/dev/theblume` in the Claude desktop app (Code tab) and
+   say *"Read docs/HANDOFF.md and continue."*
+
+## With Claude: paste this prompt
 
 1. Install the Claude desktop app on the Mac.
 2. Open the Code tab in your home folder.
@@ -111,8 +141,6 @@ put secrets or my personal email in the repo (it is public).
      Mac.
    - If something does, follow CLAUDE.md: build, check in the browser, commit,
      push (that deploys), verify the live site.
-   - You may offer to add a macOS version of the setup script (scripts/setup.sh),
-     but ask me first.
 
 Finish with a short report covering:
 - the installed tools and their versions
