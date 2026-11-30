@@ -43,6 +43,9 @@ found after signing in (see §1).
 
 `git clone` + `scripts/setup.ps1` does the same thing. The manual steps are below.
 
+**On a Mac:** `setup.cmd` / `setup.ps1` are Windows-only. Paste the prompt in
+[`docs/NEW-MAC-SETUP.md`](NEW-MAC-SETUP.md) into Claude and it does the setup.
+
 **Manual way**
 
 1. Install: **Git**, **Node.js 24** (≥ 22.12 works), **Python 3.10+** (for Claude

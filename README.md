@@ -21,6 +21,9 @@ from Releases. Unblock it (right-click → Properties), extract it outside OneDr
 and double-click `setup.cmd`. It installs what's missing, connects the folder to
 GitHub, runs `npm ci` and a test build. Details are in [`docs/HANDOFF.md`](docs/HANDOFF.md) §1.
 
+On a Mac, paste the prompt in [`docs/NEW-MAC-SETUP.md`](docs/NEW-MAC-SETUP.md)
+into Claude instead.
+
 ## Develop
 
 ```bash
