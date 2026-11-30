@@ -26,6 +26,25 @@ found after signing in (see §1).
 
 ## 1. Setting up a new laptop
 
+**Quick way (setup zip + script).** The repo's GitHub Releases page has
+`ivies-website-setup.zip`, the whole project in one download:
+<https://github.com/icarus-4/theblume/releases/latest/download/ivies-website-setup.zip>
+
+1. Download it, right-click → Properties → tick **Unblock** → OK.
+2. Extract it **outside OneDrive** (e.g. `C:\dev\`), giving `C:\dev\theblume`.
+3. Double-click **`setup.cmd`** in that folder (it runs `scripts/setup.ps1`).
+   - It checks Git, Node, `gh`, AWS CLI and Python, and offers winget installs.
+   - It turns the folder into a git checkout of `origin/main`, updated to the
+     latest commit, so an older zip is fine.
+   - It sets the git identity, runs `npm ci` and a test build, and offers
+     `gh auth login`, the claude-seo install and `aws login`.
+   - It is safe to re-run.
+4. Open the folder in Claude and say *"Read docs/HANDOFF.md and continue."*
+
+`git clone` + `scripts/setup.ps1` does the same thing. The manual steps are below.
+
+**Manual way**
+
 1. Install: **Git**, **Node.js 24** (≥ 22.12 works), **Python 3.10+** (for Claude
    skills), **GitHub CLI** (`gh`), **AWS CLI v2**, and the **Claude desktop app**.
 2. Sign in to GitHub: `gh auth login` (account **icarus-4**).
@@ -253,6 +272,14 @@ answers for up to an hour after changes.
   jobs page with 0 jobs).
 - **Changing the domain:** update `.env` `VITE_SITE_URL`, the CloudFront aliases
   + certificate, and GoDaddy DNS together.
+- **Refreshing the setup zip** (optional, since the setup script always pulls
+  the latest `main`):
+  ```bash
+  git archive --format=zip --prefix=theblume/ -o ivies-website-setup.zip HEAD
+  gh release create setup-YYYY-MM-DD ivies-website-setup.zip --title "..." --notes "..."
+  ```
+  The `releases/latest/download/ivies-website-setup.zip` link always serves the
+  newest release. The zip must never contain secrets: the repo is public.
 
 ---
 

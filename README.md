@@ -13,6 +13,14 @@ engines and AI crawlers can read it without running JavaScript.
 Full project history, decisions, infrastructure and new-machine setup:
 [`docs/HANDOFF.md`](docs/HANDOFF.md). Rules for Claude: [`CLAUDE.md`](CLAUDE.md).
 
+## Set up on a new PC
+
+Download
+[`ivies-website-setup.zip`](https://github.com/icarus-4/theblume/releases/latest/download/ivies-website-setup.zip)
+from Releases. Unblock it (right-click → Properties), extract it outside OneDrive
+and double-click `setup.cmd`. It installs what's missing, connects the folder to
+GitHub, runs `npm ci` and a test build. Details are in [`docs/HANDOFF.md`](docs/HANDOFF.md) §1.
+
 ## Develop
 
 ```bash
